@@ -1,12 +1,50 @@
 {
   "name": "flint",
-  "module": "index.ts",
+  "version": "0.1.0",
   "type": "module",
-  "private": true,
-  "devDependencies": {
-    "@types/bun": "latest"
+  "packageManager": "pnpm@10.x",
+  "engines": {
+    "node": ">=20"
   },
-  "peerDependencies": {
-    "typescript": "^7"
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "flint": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./actions": {
+      "types": "./dist/actions.d.ts",
+      "default": "./dist/actions.js"
+    },
+    "./compiler": {
+      "types": "./dist/compiler.d.ts",
+      "default": "./dist/compiler.js"
+    }
+  },
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "gen:actions": "tsx src/cli.ts catalog -c actions.config.ts -o src/actions.ts",
+    "build": "pnpm gen:actions && tsdown",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm typecheck && pnpm build"
+  },
+  "dependencies": {
+    "@effect/platform-node": "^4.2.0",
+    "effect": "^4.2.0",
+    "jiti": "^2",
+    "yaml": "^2"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^26.6.11",
+    "tsdown": "latest",
+    "tsx": "latest",
+    "typescript": "latest"
   }
 }
