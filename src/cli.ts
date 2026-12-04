@@ -112,12 +112,18 @@ const catalog = Command.make(
       Flag.withDefault('src/actions.gen.ts'),
       Flag.withDescription('Where to write the generated catalog'),
     ),
+    importFrom: Flag.String('import-from').pipe(
+      Flag.withDefault('flint'),
+      Flag.withDescription(
+        'Module specifier the generated file imports Step from',
+      ),
+    ),
   },
   Effect.fn(
-    function* ({ config, out }) {
+    function* ({ config, out, importFrom }) {
       const fs = yield* FileSystem.FileSystem;
       const actions = yield* importDefault<Record<string, string>>(config);
-      const code = yield* (yield* ActionCatalog).generate(actions);
+      const code = yield* (yield* ActionCatalog).generate(actions, importFrom);
       yield* fs.writeFileString(out, code);
       yield* Console.log(`✔ ${out} (${Object.keys(actions).length} actions)`);
     },

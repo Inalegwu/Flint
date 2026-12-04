@@ -27,13 +27,14 @@
       "default": "./dist/compiler.js"
     }
   },
-  "scripts": {
-    "dev": "tsx src/cli.ts",
-    "gen:actions": "tsx src/cli.ts catalog -c actions.config.ts -o src/actions.ts",
-    "build": "pnpm gen:actions && tsdown",
-    "typecheck": "tsc --noEmit",
-    "prepublishOnly": "pnpm typecheck && pnpm build"
-  },
+ "scripts": {
+  "dev": "tsx src/cli.ts",
+  "gen:actions": "tsx src/cli.ts catalog -c actions.config.ts -o src/actions.ts --import-from ./model",
+  "typecheck": "tsc",
+  "build": "tsdown",
+  "lint:pkg": "publint && attw --pack . --profile esm-only",
+  "prepublishOnly": "pnpm typecheck && pnpm build && pnpm lint:pkg"
+},
   "dependencies": {
     "@effect/platform-node": "^4.2.0",
     "effect": "^4.2.0",
