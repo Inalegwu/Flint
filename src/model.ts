@@ -41,5 +41,8 @@ export const steps = {
     uses: 'actions/setup-node@v4',
     with: { 'node-version': version, cache: 'npm' },
   }),
-  run: (run: string, name?: string): Step => ({ run, name }),
+  run: (run: string, name?: string): Step => ({
+    run,
+    ...(name !== undefined && { name }),
+  }),
 };

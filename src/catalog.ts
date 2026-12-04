@@ -15,12 +15,16 @@ export class ActionParseError extends Schema.TaggedError<ActionParseError>()(
 type InputSpec = {
   key: string;
   prop: string;
-  description?: string;
+  description?: string | undefined;
   required: boolean;
   def?: unknown;
-  deprecated?: string;
+  deprecated?: string | undefined;
 };
-type OutputSpec = { key: string; prop: string; description?: string };
+type OutputSpec = {
+  key: string;
+  prop: string;
+  description?: string | undefined;
+};
 type ActionSpec = {
   name: string;
   ref: string;
@@ -124,7 +128,7 @@ const emit = (a: ActionSpec): string => {
       `  inputs: ${T}Inputs${anyRequired ? '' : ' = {}'},\n` +
       `  extras: Extras${hasOutputs ? ' & { readonly id: string }' : ''}${hasOutputs || anyRequired ? '' : ' = {}'},\n` +
       `): Step${hasOutputs ? ` & { readonly outputs: ${T}Outputs }` : ''} => ({\n` +
-      `  ...extras,\n  uses: ${JSON.stringify(a.ref)},\n  with: toWith(inputs, ${a.name}Keys),\n` +
+      `  ...extras,\n  uses: ${JSON.stringify(a.ref)},\n  ...withProp(inputs, ${a.name}Keys),\n` +
       (hasOutputs ? `  outputs: { ${outputsValue} },\n` : '') +
       `})`,
   ]
