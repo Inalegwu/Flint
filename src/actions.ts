@@ -3,14 +3,14 @@ import type { Step } from "./model"
 
 type Extras = Omit<Step, "uses" | "run" | "with">
 
-const toWith = (
+const withProp = (
   inputs: Record<string, unknown>,
   keys: Record<string, string>,
-): Step["with"] => {
+): Pick<Step, "with"> => {
   const out: Record<string, string | number | boolean> = {}
   for (const [prop, value] of Object.entries(inputs))
     if (value !== undefined) out[keys[prop] ?? prop] = value as string | number | boolean
-  return Object.keys(out).length ? out : undefined
+  return Object.keys(out).length ? { with: out } : {}
 }
 
 export type CheckoutInputs = {
@@ -143,7 +143,7 @@ export const checkout = (
 ): Step & { readonly outputs: CheckoutOutputs } => ({
   ...extras,
   uses: "actions/checkout@v4",
-  with: toWith(inputs, checkoutKeys),
+  ...withProp(inputs, checkoutKeys),
   outputs: { ref: `\${{ steps.${extras.id}.outputs.ref }}`, commit: `\${{ steps.${extras.id}.outputs.commit }}` },
 })
 
@@ -220,7 +220,7 @@ export const setupNode = (
 ): Step & { readonly outputs: SetupNodeOutputs } => ({
   ...extras,
   uses: "actions/setup-node@v4",
-  with: toWith(inputs, setupNodeKeys),
+  ...withProp(inputs, setupNodeKeys),
   outputs: { cacheHit: `\${{ steps.${extras.id}.outputs.cache-hit }}`, nodeVersion: `\${{ steps.${extras.id}.outputs.node-version }}` },
 })
 
@@ -282,7 +282,7 @@ export const cache = (
 ): Step & { readonly outputs: CacheOutputs } => ({
   ...extras,
   uses: "actions/cache@v4",
-  with: toWith(inputs, cacheKeys),
+  ...withProp(inputs, cacheKeys),
   outputs: { cacheHit: `\${{ steps.${extras.id}.outputs.cache-hit }}` },
 })
 
@@ -353,6 +353,6 @@ export const uploadArtifact = (
 ): Step & { readonly outputs: UploadArtifactOutputs } => ({
   ...extras,
   uses: "actions/upload-artifact@v4",
-  with: toWith(inputs, uploadArtifactKeys),
+  ...withProp(inputs, uploadArtifactKeys),
   outputs: { artifactId: `\${{ steps.${extras.id}.outputs.artifact-id }}`, artifactUrl: `\${{ steps.${extras.id}.outputs.artifact-url }}`, artifactDigest: `\${{ steps.${extras.id}.outputs.artifact-digest }}` },
 })
