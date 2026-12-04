@@ -27,14 +27,14 @@
       "default": "./dist/compiler.js"
     }
   },
- "scripts": {
-  "dev": "tsx src/cli.ts",
-  "gen:actions": "tsx src/cli.ts catalog -c actions.config.ts -o src/actions.ts --import-from ./model",
-  "typecheck": "tsc",
-  "build": "tsdown",
-  "lint:pkg": "publint && attw --pack . --profile esm-only",
-  "prepublishOnly": "pnpm typecheck && pnpm build && pnpm lint:pkg"
-},
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "gen:actions": "tsx src/cli.ts catalog -c actions.config.ts -o src/actions.ts --import-from ./model",
+    "typecheck": "tsc",
+    "build": "tsdown",
+    "lint:pkg": "publint && attw --pack . --profile esm-only",
+    "prepublishOnly": "pnpm typecheck && pnpm build && pnpm lint:pkg"
+  },
   "dependencies": {
     "@effect/platform-node": "^4.2.0",
     "effect": "^4.2.0",
@@ -42,8 +42,10 @@
     "yaml": "^2"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
     "@biomejs/biome": "^2.6.10",
     "@types/node": "^26.6.11",
+    "publint": "^0.3.25",
     "tsdown": "latest",
     "tsx": "latest",
     "typescript": "latest"
